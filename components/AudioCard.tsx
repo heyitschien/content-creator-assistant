@@ -1,0 +1,82 @@
+'use client';
+
+import type { NormalizedAudio } from '@/lib/types';
+import { useState } from 'react';
+
+interface AudioCardProps {
+  audio: NormalizedAudio;
+}
+
+export default function AudioCard({ audio }: AudioCardProps) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
+
+  const formatDuration = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const handlePlay = () => {
+    if (audioElement) {
+      audioElement.pause();
+      setAudioElement(null);
+      setIsPlaying(false);
+    } else {
+      const audioPlayer = new Audio(audio.previewUrl);
+      audioPlayer.play();
+      audioPlayer.onended = () => {
+        setIsPlaying(false);
+        setAudioElement(null);
+      };
+      setAudioElement(audioPlayer);
+      setIsPlaying(true);
+    }
+  };
+
+  return (
+    <div className="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow">
+      <div className="flex items-start gap-4">
+        <button
+          onClick={handlePlay}
+          className="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
+          aria-label={isPlaying ? 'Pause' : 'Play'}
+        >
+          {isPlaying ? (
+            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+            </svg>
+          )}
+        </button>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-lg mb-1 truncate">{audio.name}</h3>
+          <p className="text-sm text-gray-600 mb-2 line-clamp-2">{audio.description}</p>
+          <div className="flex items-center gap-4 text-xs text-gray-500 mb-2">
+            <span>{formatDuration(audio.duration)}</span>
+            <span>by {audio.username}</span>
+          </div>
+          <div className="flex flex-wrap gap-1 mb-2">
+            {audio.tags.slice(0, 5).map((tag, idx) => (
+              <span key={idx} className="px-2 py-1 bg-gray-100 text-xs rounded">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <a
+            href={audio.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-blue-600 hover:underline"
+          >
+            View on Freesound →
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
