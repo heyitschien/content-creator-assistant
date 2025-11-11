@@ -51,6 +51,7 @@ function normalizeFreesoundAudio(audio: any[]): NormalizedAudio[] {
     tags: item.tags || [],
     duration: item.duration,
     previewUrl: item.previews?.['preview-hq-mp3'] || item.previews?.['preview-lq-mp3'] || '',
+    downloadUrl: item.previews?.['preview-hq-mp3'] || item.previews?.['preview-lq-mp3'] || '', // Use preview URL as downloadable MP3
     license: item.license,
     username: item.username,
     url: item.url,

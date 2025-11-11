@@ -61,19 +61,30 @@ export default function AudioCard({ audio }: AudioCardProps) {
           </div>
           <div className="flex flex-wrap gap-1 mb-2">
             {audio.tags.slice(0, 5).map((tag, idx) => (
-              <span key={idx} className="px-2 py-1 bg-gray-100 text-xs rounded">
+              <span key={idx} className="px-2 py-1 bg-gray-200 text-gray-800 text-xs rounded font-medium">
                 {tag}
               </span>
             ))}
           </div>
-          <a
-            href={audio.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-blue-600 hover:underline"
-          >
-            View on Freesound →
-          </a>
+          <div className="flex items-center gap-3 mt-3">
+            <a
+              href={audio.downloadUrl}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded text-sm transition-colors font-medium"
+            >
+              Download
+            </a>
+            <a
+              href={audio.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-blue-600 hover:underline"
+            >
+              View on Freesound →
+            </a>
+          </div>
         </div>
       </div>
     </div>

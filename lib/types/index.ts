@@ -19,6 +19,7 @@ export interface NormalizedAudio {
   tags: string[];
   duration: number;
   previewUrl: string;
+  downloadUrl: string; // Direct download URL (preview MP3)
   license: string;
   username: string;
   url: string; // Freesound page URL

@@ -6,8 +6,9 @@ export async function searchPixabay(query: string, limit = 10): Promise<Normaliz
     throw new Error('PIXABAY_API_KEY not configured');
   }
 
+  // Request picture field explicitly for thumbnails
   const response = await fetch(
-    `https://pixabay.com/api/videos/?key=${apiKey}&q=${encodeURIComponent(query)}&per_page=${limit}`,
+    `https://pixabay.com/api/videos/?key=${apiKey}&q=${encodeURIComponent(query)}&per_page=${limit}&image_type=all`,
   );
 
   if (!response.ok) {
@@ -22,17 +23,44 @@ export async function searchPixabay(query: string, limit = 10): Promise<Normaliz
 }
 
 function normalizePixabayVideos(videos: any[]): NormalizedVideo[] {
-  return videos.map(video => ({
-    id: `pixabay-${video.id}`,
-    provider: 'pixabay' as const,
-    thumbnail: video.picture || video.thumbnail,
-    duration: video.duration,
-    width: video.width,
-    height: video.height,
-    downloadUrl: video.videos?.medium?.url || video.videos?.small?.url || '',
-    previewUrl: video.picture || video.thumbnail,
-    license: 'free',
-    url: `https://pixabay.com/videos/id-${video.id}/`,
-  }));
+  return videos.map(video => {
+    // Pixabay API structure:
+    // - picture: thumbnail URL
+    // - videos: { small: { url, width, height }, medium: { url, width, height }, large: { url, width, height } }
+    // - duration: in seconds
+    const mediumVideo = video.videos?.medium;
+    const smallVideo = video.videos?.small;
+    const largeVideo = video.videos?.large;
+    
+    // Use medium quality if available, fallback to small or large
+    const videoQuality = mediumVideo || smallVideo || largeVideo;
+    
+    // Construct thumbnail URL - try multiple sources
+    let thumbnail = video.picture || video.thumbnail;
+    
+    // If no picture field, try to construct from video URL pattern
+    if (!thumbnail && videoQuality?.url) {
+      // Replace .mp4 with .jpg in the video URL to get thumbnail
+      thumbnail = videoQuality.url.replace(/\.mp4$/, '.jpg');
+    }
+    
+    // Fallback to constructed URL pattern
+    if (!thumbnail) {
+      thumbnail = `https://i.vimeocdn.com/video/${video.id}_640.jpg`;
+    }
+    
+    return {
+      id: `pixabay-${video.id}`,
+      provider: 'pixabay' as const,
+      thumbnail: thumbnail,
+      duration: video.duration || 0,
+      width: videoQuality?.width || video.width || 1920,
+      height: videoQuality?.height || video.height || 1080,
+      downloadUrl: videoQuality?.url || video.videos?.medium?.url || video.videos?.small?.url || '',
+      previewUrl: thumbnail,
+      license: 'free',
+      url: `https://pixabay.com/videos/id-${video.id}/`,
+    };
+  });
 }
 

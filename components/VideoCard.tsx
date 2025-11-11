@@ -46,7 +46,7 @@ export default function VideoCard({ video }: VideoCardProps) {
           href={video.downloadUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="block w-full text-center py-2 bg-gray-100 hover:bg-gray-200 rounded text-sm transition-colors"
+          className="block w-full text-center py-2 bg-gray-800 hover:bg-gray-900 text-white rounded text-sm transition-colors font-medium"
         >
           Download
         </a>

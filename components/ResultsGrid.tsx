@@ -32,7 +32,7 @@ export default function ResultsGrid({ results }: ResultsGridProps) {
       {/* Videos Section */}
       {allVideos.length > 0 && (
         <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Videos ({allVideos.length})</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900">Videos ({allVideos.length})</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {allVideos.map((video) => (
               <VideoCard key={video.id} video={video} />
@@ -44,7 +44,7 @@ export default function ResultsGrid({ results }: ResultsGridProps) {
       {/* Audio Section */}
       {results.audio.length > 0 && (
         <div>
-          <h2 className="text-2xl font-bold mb-4">Sound Effects ({results.audio.length})</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900">Sound Effects ({results.audio.length})</h2>
           <div className="grid grid-cols-1 gap-4">
             {results.audio.map((audio) => (
               <AudioCard key={audio.id} audio={audio} />

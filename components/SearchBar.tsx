@@ -25,7 +25,7 @@ export default function SearchBar({ value, onChange, onSearch, loading }: Search
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Search for videos and sound effects..."
-          className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 bg-white"
           disabled={loading}
         />
         <button
