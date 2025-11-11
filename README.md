@@ -37,6 +37,7 @@ Visit http://localhost:3000
 
 ### Quick Access
 - **[STATUS.md](./STATUS.md)** - Current project status and what's built ⭐
+- **[DOCS.md](./DOCS.md)** - Documentation navigation guide 📚
 - **[QUICKSTART.md](./QUICKSTART.md)** - Quick start guide
 - **[INDEX.md](./INDEX.md)** - Complete documentation index
 
