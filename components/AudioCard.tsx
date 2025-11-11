@@ -10,11 +10,21 @@ interface AudioCardProps {
 export default function AudioCard({ audio }: AudioCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const formatDuration = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const stripHtml = (html: string) => {
+    if (!html) return '';
+    // Create a temporary div element to parse HTML
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    // Get text content and clean up extra whitespace
+    return tmp.textContent || tmp.innerText || '';
   };
 
   const handlePlay = () => {
@@ -31,6 +41,44 @@ export default function AudioCard({ audio }: AudioCardProps) {
       };
       setAudioElement(audioPlayer);
       setIsPlaying(true);
+    }
+  };
+
+  const handleDownload = async () => {
+    if (!audio.downloadUrl || isDownloading) return;
+
+    setIsDownloading(true);
+    try {
+      // Use proxy API route to force download (avoids CORS and preview page)
+      const proxyUrl = `/api/download-audio?url=${encodeURIComponent(audio.downloadUrl)}`;
+      
+      const response = await fetch(proxyUrl);
+      if (!response.ok) {
+        throw new Error('Failed to fetch audio file');
+      }
+
+      // Create a blob from the response
+      const blob = await response.blob();
+      
+      // Create a temporary URL for the blob
+      const blobUrl = URL.createObjectURL(blob);
+      
+      // Create a temporary anchor element and trigger download
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `${audio.name.replace(/[^a-z0-9]/gi, '_')}.mp3`;
+      document.body.appendChild(link);
+      link.click();
+      
+      // Clean up
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error('Download failed:', error);
+      // Fallback: open in new tab if download fails
+      window.open(audio.downloadUrl, '_blank');
+    } finally {
+      setIsDownloading(false);
     }
   };
 
@@ -54,7 +102,7 @@ export default function AudioCard({ audio }: AudioCardProps) {
         </button>
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-lg mb-1 truncate">{audio.name}</h3>
-          <p className="text-sm text-gray-600 mb-2 line-clamp-2">{audio.description}</p>
+          <p className="text-sm text-gray-600 mb-2 line-clamp-2">{stripHtml(audio.description)}</p>
           <div className="flex items-center gap-4 text-xs text-gray-500 mb-2">
             <span>{formatDuration(audio.duration)}</span>
             <span>by {audio.username}</span>
@@ -67,15 +115,13 @@ export default function AudioCard({ audio }: AudioCardProps) {
             ))}
           </div>
           <div className="flex items-center gap-3 mt-3">
-            <a
-              href={audio.downloadUrl}
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded text-sm transition-colors font-medium"
+            <button
+              onClick={handleDownload}
+              disabled={isDownloading || !audio.downloadUrl}
+              className="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded text-sm transition-colors font-medium disabled:bg-gray-400 disabled:cursor-not-allowed"
             >
-              Download
-            </a>
+              {isDownloading ? 'Downloading...' : 'Download'}
+            </button>
             <a
               href={audio.url}
               target="_blank"
