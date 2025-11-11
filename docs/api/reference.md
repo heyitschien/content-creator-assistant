@@ -303,6 +303,6 @@ done
 ---
 
 **See Also:**
-- [Technical Implementation](./technical-implementation.md) - Detailed code examples
-- [Challenges & Solutions](./challenges-solutions.md) - Error handling strategies
+- [Technical Implementation](../architecture/technical-implementation.md) - Detailed code examples
+- [Challenges & Solutions](../guides/challenges-solutions.md) - Error handling strategies
 

@@ -663,6 +663,6 @@ const apiKey = process.env.PEXELS_API_KEY; // Secure, never sent to browser
 
 **Next Steps:**
 - See [Technical Implementation](./technical-implementation.md) for code details
-- See [Setup Guide](./setup-guide.md) for deployment instructions
-- See [API Reference](./api-reference.md) for endpoint documentation
+- See [Setup Guide](../getting-started/setup.md) for deployment instructions
+- See [API Reference](../api/reference.md) for endpoint documentation
 

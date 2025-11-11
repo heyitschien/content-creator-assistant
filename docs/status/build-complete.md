@@ -140,10 +140,10 @@ content-assistant/
 
 ## 📚 Documentation
 
-- [Architecture](./architecture.md) - Complete architecture explanation
-- [Technical Implementation](./technical-implementation.md) - Code details
-- [Setup Guide](./setup-guide.md) - Detailed setup instructions
-- [API Reference](./api-reference.md) - API endpoint documentation
+- [Architecture](../architecture/architecture.md) - Complete architecture explanation
+- [Technical Implementation](../architecture/technical-implementation.md) - Code details
+- [Setup Guide](../getting-started/setup.md) - Detailed setup instructions
+- [API Reference](../api/reference.md) - API endpoint documentation
 
 ## 🎯 Ready to Use!
 

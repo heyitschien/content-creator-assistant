@@ -35,20 +35,25 @@ Visit http://localhost:3000
 
 ## Documentation
 
-### Quick Access
-- **[STATUS.md](./STATUS.md)** - Current project status and what's built ⭐
-- **[DOCS.md](./DOCS.md)** - Documentation navigation guide 📚
-- **[QUICKSTART.md](./QUICKSTART.md)** - Quick start guide
-- **[INDEX.md](./INDEX.md)** - Complete documentation index
+📚 **All documentation is organized in the [`docs/`](./docs/) directory**
 
-### Detailed Documentation
-- **[Overview](./overview.md)** - What is this app and why build it?
-- **[Architecture](./architecture.md)** - Complete tech stack, front-end/back-end, and deployment explanation
-- **[Challenges & Solutions](./challenges-solutions.md)** - Technical challenges and how we solve them
-- **[Technical Implementation](./technical-implementation.md)** - Detailed architecture and code
-- **[Setup Guide](./setup-guide.md)** - Step-by-step installation instructions
-- **[API Reference](./api-reference.md)** - API endpoints and usage
-- **[Commands](./commands.md)** - Command reference
+### Quick Access
+- **[Documentation Index](./docs/README.md)** - Complete documentation guide 📚
+- **[Current Status](./docs/status/current-status.md)** - What's built and working ⭐
+- **[Quick Start](./docs/getting-started/quickstart.md)** - Get started fast
+- **[Setup Guide](./docs/getting-started/setup.md)** - Detailed installation
+
+### Documentation Structure
+```
+docs/
+├── getting-started/     # Setup and quick start guides
+├── architecture/        # Architecture and technical docs
+├── api/                # API documentation
+├── guides/             # Guides and references
+└── status/             # Project status and build notes
+```
+
+**See [docs/README.md](./docs/README.md) for complete documentation index**
 
 ## Tech Stack
 
@@ -62,7 +67,7 @@ Visit http://localhost:3000
 
 **Current Phase**: ✅ **Production Ready** - Fully Functional MVP  
 **Status**: All core features implemented and working  
-**See [STATUS.md](./STATUS.md) for detailed current state**
+**See [docs/status/current-status.md](./docs/status/current-status.md) for detailed current state**
 
 ## Cost
 
@@ -200,8 +205,8 @@ MIT License - Feel free to use this code for your own projects.
 ## Support
 
 For issues or questions:
-1. Check [Challenges & Solutions](./challenges-solutions.md)
-2. Review [API Reference](./api-reference.md)
+1. Check [Challenges & Solutions](./docs/guides/challenges-solutions.md)
+2. Review [API Reference](./docs/api/reference.md)
 3. Check API documentation for specific API issues
 
 ---

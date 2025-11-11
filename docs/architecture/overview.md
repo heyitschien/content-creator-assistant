@@ -55,7 +55,7 @@ A unified search interface for stock media assets that queries multiple APIs (Pe
 
 ## Quick Start
 
-See [Setup Guide](./setup-guide.md) for detailed installation instructions.
+See [Setup Guide](../getting-started/setup.md) for detailed installation instructions.
 
 ```bash
 # Quick scaffold
@@ -69,10 +69,11 @@ npm install
 ## Documentation Structure
 
 - **[Overview](./overview.md)** - This document
-- **[Challenges & Solutions](./challenges-solutions.md)** - Technical challenges and how to overcome them
+- **[Architecture](./architecture.md)** - Complete architecture
 - **[Technical Implementation](./technical-implementation.md)** - Detailed tech stack and architecture
-- **[Setup Guide](./setup-guide.md)** - Step-by-step setup and scaffolding
-- **[API Reference](./api-reference.md)** - API endpoints and usage
+- **[Challenges & Solutions](../guides/challenges-solutions.md)** - Technical challenges and how to overcome them
+- **[Setup Guide](../getting-started/setup.md)** - Step-by-step setup and scaffolding
+- **[API Reference](../api/reference.md)** - API endpoints and usage
 
 ---
 

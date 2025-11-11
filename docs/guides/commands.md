@@ -200,5 +200,5 @@ code docs/content-assistant/
 
 ---
 
-**See [Setup Guide](./setup-guide.md) for detailed instructions.**
+**See [Setup Guide](../getting-started/setup.md) for detailed instructions.**
 

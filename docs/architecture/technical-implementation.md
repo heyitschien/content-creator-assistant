@@ -573,5 +573,5 @@ Set in Vercel dashboard:
 
 ---
 
-**Next**: See [Setup Guide](./setup-guide.md) for step-by-step installation.
+**Next**: See [Setup Guide](../getting-started/setup.md) for step-by-step installation.
 

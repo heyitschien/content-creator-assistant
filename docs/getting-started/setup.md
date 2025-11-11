@@ -180,12 +180,12 @@ export interface SearchResults {
 ### 6.2 API Clients
 
 Create `src/lib/api/pexels.ts`, `src/lib/api/pixabay.ts`, `src/lib/api/freesound.ts`
-(See [Technical Implementation](./technical-implementation.md) for full code)
+(See [Technical Implementation](../architecture/technical-implementation.md) for full code)
 
 ### 6.3 Cache Utility
 
 Create `src/lib/utils/cache.ts`:
-(See [Technical Implementation](./technical-implementation.md) for full code)
+(See [Technical Implementation](../architecture/technical-implementation.md) for full code)
 
 ### 6.4 API Routes
 
@@ -384,5 +384,5 @@ vercel --prod        # Deploy to production
 
 ---
 
-**Ready to build!** Start with Step 1 and work through each step. See [Technical Implementation](./technical-implementation.md) for detailed code examples.
+**Ready to build!** Start with Step 1 and work through each step. See [Technical Implementation](../architecture/technical-implementation.md) for detailed code examples.
 

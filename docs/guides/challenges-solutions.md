@@ -504,5 +504,5 @@ function calculateRelevance(video: NormalizedVideo, queryWords: string[]): numbe
 
 ---
 
-**Next**: See [Technical Implementation](./technical-implementation.md) for detailed code examples.
+**Next**: See [Technical Implementation](../architecture/technical-implementation.md) for detailed code examples.
 

@@ -76,7 +76,7 @@ content-assistant/
 4. Deploy to Vercel when ready
 
 For detailed documentation, see:
-- [Architecture](./architecture.md)
-- [Technical Implementation](./technical-implementation.md)
-- [Setup Guide](./setup-guide.md)
+- [Architecture](../architecture/architecture.md)
+- [Technical Implementation](../architecture/technical-implementation.md)
+- [Setup Guide](./setup.md)
 
