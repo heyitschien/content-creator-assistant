@@ -49,36 +49,27 @@ export default function AudioCard({ audio }: AudioCardProps) {
 
     setIsDownloading(true);
     try {
-      // Use proxy API route to force download (avoids CORS and preview page)
+      // Use proxy API route with streaming - downloads start immediately
       const proxyUrl = `/api/download-audio?url=${encodeURIComponent(audio.downloadUrl)}`;
       
-      const response = await fetch(proxyUrl);
-      if (!response.ok) {
-        throw new Error('Failed to fetch audio file');
-      }
-
-      // Create a blob from the response
-      const blob = await response.blob();
-      
-      // Create a temporary URL for the blob
-      const blobUrl = URL.createObjectURL(blob);
-      
-      // Create a temporary anchor element and trigger download
+      // Create download link directly - browser will handle streaming download
       const link = document.createElement('a');
-      link.href = blobUrl;
+      link.href = proxyUrl;
       link.download = `${audio.name.replace(/[^a-z0-9]/gi, '_')}.mp3`;
       document.body.appendChild(link);
       link.click();
-      
-      // Clean up
       document.body.removeChild(link);
-      URL.revokeObjectURL(blobUrl);
+      
+      // Reset downloading state after a short delay
+      // (download has started, browser handles the rest)
+      setTimeout(() => {
+        setIsDownloading(false);
+      }, 500);
     } catch (error) {
       console.error('Download failed:', error);
+      setIsDownloading(false);
       // Fallback: open in new tab if download fails
       window.open(audio.downloadUrl, '_blank');
-    } finally {
-      setIsDownloading(false);
     }
   };
 

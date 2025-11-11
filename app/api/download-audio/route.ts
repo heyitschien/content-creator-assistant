@@ -23,19 +23,21 @@ export async function GET(request: NextRequest) {
       throw new Error(`Failed to fetch: ${response.statusText}`);
     }
 
-    // Get the file as a blob
-    const blob = await response.blob();
-    
-    // Get filename from URL or use default
+    // Get filename from URL
     const urlPath = new URL(url).pathname;
     const filename = urlPath.split('/').pop() || 'audio.mp3';
 
-    // Return the file with proper headers for download
-    return new NextResponse(blob, {
+    // Stream the response directly instead of waiting for entire blob
+    // This makes downloads start immediately
+    return new NextResponse(response.body, {
       headers: {
         'Content-Type': 'audio/mpeg',
         'Content-Disposition': `attachment; filename="${filename}"`,
-        'Content-Length': blob.size.toString(),
+        'Cache-Control': 'no-cache',
+        // Forward content-length if available
+        ...(response.headers.get('content-length') && {
+          'Content-Length': response.headers.get('content-length')!,
+        }),
       },
     });
   } catch (error) {
