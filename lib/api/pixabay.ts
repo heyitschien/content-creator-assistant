@@ -1,4 +1,4 @@
-import type { NormalizedVideo } from '@/lib/types';
+import type { NormalizedVideo, NormalizedImage } from '@/lib/types';
 
 export async function searchPixabay(query: string, limit = 10): Promise<NormalizedVideo[]> {
   const apiKey = process.env.PIXABAY_API_KEY;
@@ -62,5 +62,40 @@ function normalizePixabayVideos(videos: any[]): NormalizedVideo[] {
       url: `https://pixabay.com/videos/id-${video.id}/`,
     };
   });
+}
+
+export async function searchPixabayImages(query: string, limit = 10): Promise<NormalizedImage[]> {
+  const apiKey = process.env.PIXABAY_API_KEY;
+  if (!apiKey) {
+    throw new Error('PIXABAY_API_KEY not configured');
+  }
+
+  const response = await fetch(
+    `https://pixabay.com/api/?key=${apiKey}&q=${encodeURIComponent(query)}&per_page=${limit}&image_type=photo`,
+  );
+
+  if (!response.ok) {
+    if (response.status === 429) {
+      throw new Error('Pixabay rate limit exceeded');
+    }
+    throw new Error(`Pixabay API error: ${response.statusText}`);
+  }
+
+  const data = await response.json();
+  return normalizePixabayImages(data.hits || []);
+}
+
+function normalizePixabayImages(images: any[]): NormalizedImage[] {
+  return images.map(image => ({
+    id: `pixabay-${image.id}`,
+    provider: 'pixabay' as const,
+    thumbnail: image.webformatURL || image.previewURL,
+    width: image.imageWidth || image.width,
+    height: image.imageHeight || image.height,
+    downloadUrl: image.largeImageURL || image.webformatURL || image.previewURL,
+    previewUrl: image.webformatURL || image.previewURL,
+    license: 'free',
+    url: `https://pixabay.com/photos/${image.id}/`,
+  }));
 }
 

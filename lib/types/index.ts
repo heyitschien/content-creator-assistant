@@ -25,12 +25,36 @@ export interface NormalizedAudio {
   url: string; // Freesound page URL
 }
 
+export interface NormalizedImage {
+  id: string;
+  provider: 'pexels' | 'pixabay';
+  thumbnail: string;
+  width: number;
+  height: number;
+  downloadUrl: string;
+  previewUrl: string;
+  license: string;
+  url: string; // Original page URL
+  photographer?: string; // For Pexels
+  photographerUrl?: string; // For Pexels
+}
+
 export interface SearchResults {
   videos: {
     pexels: NormalizedVideo[];
     pixabay: NormalizedVideo[];
   };
   audio: NormalizedAudio[];
+  query: string;
+  timestamp: string;
+  cached?: boolean;
+}
+
+export interface ImageSearchResults {
+  images: {
+    pexels: NormalizedImage[];
+    pixabay: NormalizedImage[];
+  };
   query: string;
   timestamp: string;
   cached?: boolean;

@@ -5,6 +5,7 @@ import SearchBar from '@/components/SearchBar';
 import ResultsGrid from '@/components/ResultsGrid';
 import LoadingState from '@/components/LoadingState';
 import ErrorMessage from '@/components/ErrorMessage';
+import Navigation from '@/components/Navigation';
 import type { SearchResults } from '@/lib/types';
 
 export default function HomePage() {
@@ -39,6 +40,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Navigation />
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold mb-2 text-gray-900">Content Creator Assistant</h1>
